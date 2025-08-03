@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MyCsharpCodes
+{
+    internal class Utilities
+    {
+        public static String mergeStrings(String str1, String str2)
+        {
+            int minLength = Math.Min(str1.Length, str2.Length);
+            string largerString = str1.Length >= str2.Length ? str1 : str2;
+            StringBuilder merged = new StringBuilder();
+            for (int i = 0; i < minLength; i++)
+            {
+                merged.Append(str1[i]);
+                merged.Append(str2[i]);
+            }
+            merged.Append(largerString.Substring(minLength));
+            return merged.ToString();
+        }
+    }
+}
