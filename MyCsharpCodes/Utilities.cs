@@ -21,5 +21,22 @@ namespace MyCsharpCodes
             merged.Append(largerString.Substring(minLength));
             return merged.ToString();
         }
+        public static Char FindTheDifference(string s, string t)
+        {
+            int[] charCount = new int[26];
+            foreach (char c in s)
+            {
+                charCount[c - 'a']++;
+            }
+            foreach (char c in t)
+            {
+                charCount[c - 'a']--;
+                if (charCount[c - 'a'] < 0)
+                {
+                    return c;
+                }
+            }
+            return '\0'; // This line should never be reached if input is valid
+        }
     }
 }
